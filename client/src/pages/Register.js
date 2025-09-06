@@ -7,7 +7,7 @@ import "./Register.css";
 
 function Register() {
   const dispatch = useDispatch();
-  const { loading, error, registerSuccess } = useSelector(
+  const { user,loading, error, registerSuccess } = useSelector(
     (state) => state.auth
   );
   const [name, setName] = useState("");
@@ -19,6 +19,7 @@ function Register() {
     dispatch(register({ name, email, password }));
   };
 
+  if (user) return <Navigate to="/sheet" />;
   if (registerSuccess) return <Navigate to="/login" />;
 
   return (
